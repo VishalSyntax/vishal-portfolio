@@ -86,36 +86,38 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // EmailJS Integration
-emailjs.init("oozoJQByjGWTYuF42");
+document.addEventListener('DOMContentLoaded', function() {
+    emailjs.init("6XTlGzpohT3JLvSiA");
 
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const btn = document.querySelector('.send_btn');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-    btn.disabled = true;
-    
-    emailjs.sendForm('service_k8t04ny', 'template_a6e1y7d', this)
-        .then(function() {
-            btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-            btn.style.background = '#28a745';
-            document.getElementById('contactForm').reset();
-            
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.style.background = '#80ed99';
-                btn.disabled = false;
-            }, 3000);
-        }, function(error) {
-            btn.innerHTML = '<i class="fas fa-times"></i> Failed to Send';
-            btn.style.background = '#dc3545';
-            console.error('EmailJS Error:', error);
-            
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.style.background = '#80ed99';
-                btn.disabled = false;
-            }, 3000);
-        });
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const btn = document.querySelector('.send_btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        btn.disabled = true;
+
+        emailjs.sendForm('service_2qxho5g', 'template_a6e1y7d', this)
+            .then(function() {
+                btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                btn.style.background = '#28a745';
+                document.getElementById('contactForm').reset();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '#80ed99';
+                    btn.disabled = false;
+                }, 3000);
+            }, function(error) {
+                btn.innerHTML = '<i class="fas fa-times"></i> Failed to Send';
+                btn.style.background = '#dc3545';
+                console.error('EmailJS Error:', JSON.stringify(error));
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '#80ed99';
+                    btn.disabled = false;
+                }, 3000);
+            });
+    });
 });
